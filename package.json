@@ -1,0 +1,20 @@
+{
+  "name": "novajs-perf",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible performance measurements for NovaJS: update cost vs React and vanilla DOM, bundle size, and a frame profile of the Gullstone Light game.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "bench": "node scripts/bench.mjs",
+    "charts": "node scripts/charts.mjs"
+  },
+  "devDependencies": {
+    "@nova_js/core": "^2.0.7",
+    "@nova_js/vite-plugin": "^3.0.2",
+    "@nova_js/web": "^2.0.7",
+    "playwright-core": "^1.66.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6"
+  }
+}

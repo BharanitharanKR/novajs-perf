@@ -1,0 +1,83 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face { font-family: Archivo; src: url(../charts/fonts/archivo-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+* { box-sizing: border-box; margin: 0; }
+:root {
+  --surface: #0d0f14; --raise: #151821; --hair: #242833;
+  --text-1: #efefef; --text-2: #9c9c9c; --text-3: #6f7480;
+  --nova: #d28e05; --context: #5d6370;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05;
+}
+html, body { width: 1080px; height: 1350px; background: var(--surface); color: var(--text-1); font-family: Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.card { position: relative; width: 1080px; height: 1350px; padding: 72px 80px 64px; display: flex; flex-direction: column; overflow: hidden; }
+.card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--nova); }
+.top { display: flex; justify-content: space-between; align-items: baseline; font-size: 20px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-2); font-weight: 600; }
+.top b { color: var(--text-1); letter-spacing: 0.04em; text-transform: none; font-size: 24px; font-weight: 750; font-stretch: 112%; }
+h1 { margin-top: 48px; font-size: 54px; line-height: 1.02; font-weight: 800; font-stretch: 112%; letter-spacing: -0.01em; }
+.sub { margin-top: 18px; font-size: 24px; line-height: 1.4; color: var(--text-2); max-width: 44ch; }
+.sub + .body { margin-top: 36px; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.foot { margin-top: 28px; border-top: 1px solid var(--hair); padding-top: 22px; font-size: 18px; line-height: 1.5; color: var(--text-3); }
+.foot b { color: var(--text-2); font-weight: 600; }
+
+.panel + .panel { margin-top: 44px; }
+.panel:has(.ref) { padding-bottom: 26px; }
+.ph { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 18px; }
+.ph h2 { font-size: 26px; font-weight: 700; }
+.ph span { font-size: 22px; color: var(--text-2); }
+.ph span b { color: var(--text-1); font-weight: 700; }
+.rows { position: relative; }
+.row { display: grid; grid-template-columns: 250px 1fr; align-items: center; height: 40px; }
+.row .name { font-size: 20px; color: var(--text-2); }
+.row .name.n { color: var(--text-1); font-weight: 650; }
+.track { position: relative; height: 22px; display: flex; align-items: center; }
+.bar { height: 22px; border-radius: 0 4px 4px 0; background: var(--context); min-width: 3px; }
+.bar.n { background: var(--nova); }
+.val { margin-left: 12px; font-size: 20px; font-variant-numeric: tabular-nums; color: var(--text-1); white-space: nowrap; }
+.ref { position: absolute; top: 0; bottom: -10px; border-left: 1.5px dashed var(--text-2); }
+.ref span { position: absolute; bottom: -26px; left: 8px; font-size: 17px; color: var(--text-2); white-space: nowrap; }
+.legend { display: flex; gap: 28px; margin-top: 30px; font-size: 19px; color: var(--text-2); }
+.legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 10px; vertical-align: -1px; }
+
+.tiles { display: grid; gap: 26px; }
+.tile { background: var(--raise); padding: 34px 40px; border-left: 4px solid var(--nova); }
+.tile .v { font-size: 92px; line-height: 1; font-weight: 750; font-stretch: 108%; letter-spacing: -0.02em; }
+.tile .l { margin-top: 14px; font-size: 27px; line-height: 1.35; color: var(--text-1); }
+.tile .c { margin-top: 8px; font-size: 20px; color: var(--text-2); }
+
+.hero { font-size: 168px; line-height: 0.95; font-weight: 800; font-stretch: 108%; letter-spacing: -0.03em; }
+.hero-l { margin-top: 18px; font-size: 30px; line-height: 1.35; max-width: 34ch; }
+.facts { display: flex; gap: 48px; margin-top: 30px; }
+.facts div { font-size: 20px; color: var(--text-2); }
+.facts b { display: block; font-size: 34px; color: var(--text-1); font-weight: 700; margin-bottom: 4px; }
+
+.seg { display: flex; gap: 2px; height: 28px; margin-top: 8px; }
+.seg div { border-radius: 4px; display: flex; align-items: center; padding-left: 10px; font-size: 17px; font-weight: 650; color: #0d0f14; white-space: nowrap; overflow: visible; }
+.seglegend { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 32px; margin-top: 22px; font-size: 20px; color: var(--text-2); }
+.seglegend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 10px; vertical-align: -1px; }
+.seglegend b { color: var(--text-1); font-weight: 650; margin-left: 6px; }
+.sec { font-size: 30px; font-weight: 750; font-stretch: 108%; }
+.secsub { margin-top: 6px; font-size: 20px; color: var(--text-2); }
+section.s2 { margin-top: 38px; padding-top: 30px; border-top: 1px solid var(--hair); }
+.pair { margin-top: 18px; }
+.pair .ph { margin-bottom: 6px; }
+.pair h3 { font-size: 21px; font-weight: 600; color: var(--text-2); }
+.pair .ph span { font-size: 21px; }
+.pair .row { height: 34px; grid-template-columns: 150px 1fr; }
+.pair .row .name { font-size: 20px; }
+.pair .bar { height: 18px; }
+.divider { height: 1px; background: var(--hair); margin: 54px 0 44px; }
+</style></head><body><div class="card">
+<div class="top"><b>NovaJS</b><span>Performance · 2/3</span></div><h1>Small enough to disappear next to Three.js</h1>
+  <p class="sub">Gzipped JavaScript, production builds.</p>
+  <div class="body">
+    <div class="panel"><div class="ph"><h2>Hello-world counter</h2><span><b>5.8×</b> smaller</span></div><div class="rows"><div class="row"><div class="name n">NovaJS 2.0.7</div><div class="track">
+      <div class="bar n" style="width:calc((100% - 110px) * 0.17293500489019295)"></div><span class="val">11.7 kB</span></div></div><div class="row"><div class="name ">React 19.3.1</div><div class="track">
+      <div class="bar " style="width:calc((100% - 110px) * 1)"></div><span class="val">67.5 kB</span></div></div></div></div>
+    <div class="divider"></div>
+    <div class="panel"><div class="ph"><h2>Gullstone Light, the whole game</h2><span><b>199.4 kB</b> total</span></div>
+      <div class="seg"><div style="flex:150812;background:var(--s1)">76%</div><div style="flex:18085;background:var(--s2)"></div><div style="flex:6255;background:var(--s3)"></div><div style="flex:24279;background:var(--s4)">12%</div></div>
+      <div class="seglegend"><span><i style="background:var(--s1)"></i>Three.js<b>150.8 kB</b></span><span><i style="background:var(--s2)"></i>Game engine<b>18.1 kB</b></span><span><i style="background:var(--s3)"></i>Game UI and state<b>6.3 kB</b></span><span><i style="background:var(--s4)"></i>NovaJS + router<b>24.3 kB</b></span></div>
+      <p class="sub" style="font-size:22px;margin-top:28px">NovaJS core, DOM runtime and router together: 12% of the download. Three.js loads in its own chunk through a dynamic import().</p>
+    </div>
+  </div>
+  <div class="foot"><b>Vite 8.4.6</b> production builds, gzip level 9 · counters: one component, one piece of state, one button<br>Code and raw data: github.com/BharanitharanKR/novajs-perf</div></div></body></html>

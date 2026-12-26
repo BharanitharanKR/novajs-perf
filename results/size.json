@@ -1,0 +1,28 @@
+{
+  "counter-nova": {
+    "raw": 28873,
+    "gzip": 11670,
+    "brotli": 10682
+  },
+  "counter-react": {
+    "raw": 218365,
+    "gzip": 67482,
+    "brotli": 58105
+  },
+  "game/Engine-7fpwtCIn.js": {
+    "raw": 52208,
+    "gzip": 18085
+  },
+  "game/index-DusUiWyd.js": {
+    "raw": 15603,
+    "gzip": 6255
+  },
+  "game/nova-CYTTbYfX.js": {
+    "raw": 62966,
+    "gzip": 24279
+  },
+  "game/three-C1KBFUgz.js": {
+    "raw": 616260,
+    "gzip": 150812
+  }
+}

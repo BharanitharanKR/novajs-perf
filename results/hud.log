@@ -1,0 +1,17 @@
+{
+  browser: 'Chromium 161.0.8219.4',
+  cpu: 'Apple M3',
+  cores: 8,
+  os: 'macOS 27.2.0',
+  date: '2026-12-25T19:28:12.190Z'
+}
+hud run 1/5 done
+hud run 2/5 done
+hud run 3/5 done
+hud run 4/5 done
+hud run 5/5 done
+hud-vanilla k=1 med 0.010 p95 0.020 mean 0.0097 | k=100 med 0.030 p95 0.040 mean 0.0317 | k=1000 med 0.150 p95 0.185 mean 0.1525
+hud-nova-signals k=1 med 0.030 p95 0.065 mean 0.0326 | k=100 med 0.070 p95 0.100 mean 0.0732 | k=1000 med 0.340 p95 0.410 mean 0.3388
+hud-nova k=1 med 0.040 p95 0.085 mean 0.0448 | k=100 med 0.170 p95 0.260 mean 0.1786 | k=1000 med 0.730 p95 0.875 mean 0.7281
+hud-react-memo k=1 med 0.315 p95 0.505 mean 0.3313 | k=100 med 0.370 p95 0.460 mean 0.3732 | k=1000 med 0.825 p95 0.975 mean 0.8270
+hud-react-store k=1 med 0.250 p95 0.415 mean 0.2696 | k=100 med 0.370 p95 0.475 mean 0.3804 | k=1000 med 1.050 p95 1.255 mean 1.0597
